@@ -5,9 +5,8 @@ import os
 class RaffleApp:
     def __init__(self):
 
-        # Veri
-        self.available_names = []   # Excel'den alınan, seçilmemiş isimler
-        self.selected_names = []    # Kazananlar (program süresince tekrar seçilmez)
+        self.available_names = [ ]
+        self.selected_names = [ ]
     
     def select_main(self):
         txt = self.kac_entry.get().strip()
@@ -33,7 +32,7 @@ class RaffleApp:
             idx_start = self._insert_right_center(name + "\n")
             self._highlight_range(idx_start, f"{idx_start} + {len(name)}c")
 
-    # ------------------ ALTINA EKLE ------------------
+
     def add_under(self):
         txt = self.ek_entry.get().strip()
         try:
@@ -59,7 +58,7 @@ class RaffleApp:
             idx_start = self._insert_right_center(name + "\n")
             self._highlight_range(idx_start, f"{idx_start} + {len(name)}c")
 
-    # ------------------ YARDIMCI: Sağ panele ortalı ekleme ------------------
+
     def _insert_right_center(self, text_line):
         end_index = self.right_text.index(END)
         insert_index = self.right_text.index(END)
@@ -72,7 +71,7 @@ class RaffleApp:
         self.right_text.tag_add("center", start, end)
         return start
 
-    # ------------------ HIGHLIGHT (kısa animasyon) ------------------
+
     def _highlight_range(self, start, end):
         try:
             self.right_text.tag_add("highlight", start, end)
@@ -80,7 +79,7 @@ class RaffleApp:
         except Exception:
             pass
 
-    # ------------------ PROGRESS ANIM ------------------
+
     def _run_progress(self, duration_seconds=0.5):
         steps = 20
         delay = int(duration_seconds * 1000 / steps)
@@ -94,14 +93,14 @@ class RaffleApp:
 
         runner(0)
 
-    # ------------------ TEMİZLE ------------------
+
     def clear_winners(self):
         if messagebox.askyesno("Onay", "Kazananları silmek ve isimleri tekrar seçilebilir hale getirmek istiyor musun?"):
             self.right_text.delete("1.0", END)
             self.selected_names = []
             messagebox.showinfo("Tamam", "Kazananlar temizlendi.")
 
-    # ------------------ KAYDET ------------------
+
     def save_winners(self):
         content = self.right_text.get("1.0", END).strip()
         if not content:
